@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Base Palette */
+  --color-canvas: #E4E3E0;
+  --color-ink: #141414;
+  --color-line: #141414;
+  
+  /* Semantic Tokens */
+  --color-accent: #3b82f6;
+  --color-caution: #ef4444;
+  --color-muted: #14141466;
+  --color-surface: #F0EFEA;
+  --color-surface-hover: #14141408;
+
+  /* Structural Tokens */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  
+  /* Spacing Rhythm */
+  --spacing-tight: 0.25rem;
+  --spacing-normal: 0.5rem;
+  --spacing-wide: 1rem;
+  --spacing-huge: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans antialiased selection:bg-ink selection:text-canvas;
+  }
+
+  /* Standard Nexus Input Reset */
+  input, textarea, select {
+    @apply bg-transparent border-line focus:ring-0 focus:outline-none placeholder:text-muted;
+  }
+}
+
+/* Custom Scrollbar Utility */
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    @apply w-1;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-ink/10 cursor-pointer;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink/20;
+  }
+}
+
+@layer components {
+  .mono {
+    @apply font-mono tracking-tighter uppercase text-[10px];
+  }
+
+  .label-caps {
+    @apply text-[9px] font-black uppercase tracking-[0.2em] text-muted;
+  }
+
+  .interactive-panel {
+    @apply bg-canvas border border-line transition-all duration-200;
+  }
+
+  .nexus-button {
+    @apply font-black uppercase tracking-widest text-[10px] py-2 px-4 border border-line transition-all cursor-pointer flex items-center gap-2;
+  }
+
+  .nexus-button-primary {
+    @apply font-black uppercase tracking-widest text-[10px] py-2 px-4 border border-line transition-all cursor-pointer flex items-center gap-2 bg-ink text-canvas hover:bg-black active:translate-y-[1px];
+  }
+
+  .nexus-button-secondary {
+    @apply font-black uppercase tracking-widest text-[10px] py-2 px-4 border border-line transition-all cursor-pointer flex items-center gap-2 bg-transparent hover:bg-ink hover:text-canvas active:translate-y-[1px];
+  }
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "Nexus Builder",
+  "description": "A high-performance visual page builder with drag-and-drop components, real-time resizing, and JSON serialization. Build responsive layouts with a specialized toolkit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
